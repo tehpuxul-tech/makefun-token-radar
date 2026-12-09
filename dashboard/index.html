@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — every DefiLlama protocol with no token, ranked by launch value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Token Launch Radar</h1>
+    <p class="sub">Every DefiLlama protocol with no token — ranked by what its launch would be worth.
+    Implied value = TVL &times; the median market-cap/TVL of token-having peers in its category,
+    adjusted for growth, age, chain breadth and audits.</p>
+    <p class="meta" id="metaLine">Loading board&hellip;</p>
+  </div>
+</header>
+<main class="wrap" id="app">
+  <section id="boardView">
+    <div class="controls">
+      <input id="q" type="search" placeholder="Search name or slug&hellip;" autocomplete="off">
+      <select id="cat" aria-label="Category"><option value="">All categories</option></select>
+      <select id="chain" aria-label="Chain"><option value="">All chains</option></select>
+      <select id="minTvl" aria-label="Minimum TVL">
+        <option value="0">Any TVL</option>
+        <option value="100000">TVL &ge; $100K</option>
+        <option value="1000000" selected>TVL &ge; $1M</option>
+        <option value="10000000">TVL &ge; $10M</option>
+        <option value="100000000">TVL &ge; $100M</option>
+      </select>
+      <select id="sort" aria-label="Sort by">
+        <option value="implied" selected>Sort: implied value</option>
+        <option value="tvl">Sort: TVL</option>
+        <option value="age">Sort: newest first</option>
+        <option value="name">Sort: name A&ndash;Z</option>
+      </select>
+    </div>
+    <p class="count" id="countLine"></p>
+    <table id="board">
+      <thead><tr>
+        <th class="num">#</th><th>Protocol</th><th>Category</th><th>Chains</th>
+        <th class="num">TVL</th><th class="num">Implied launch value</th>
+        <th class="num">7d</th><th>Farm</th>
+      </tr></thead>
+      <tbody id="boardBody"></tbody>
+    </table>
+    <p class="note" id="boardNote"></p>
+  </section>
+  <section id="detailView" hidden>
+    <p><a href="#" id="backLink">&larr; Back to the board</a></p>
+    <div id="detailBody"></div>
+  </section>
+</main>
+<footer class="wrap">
+  <p>Model token-radar-1.0.0. Snapshot: sealed DefiLlama protocol list. No-token test: no CoinGecko id,
+  no CoinMarketCap id, no market cap, no token contract address, no well-known traded symbol, no
+  traded-token word in the name. Wrapped / staked products, issuer-brand products and
+  CEX / chain / bridge / interface entries are excluded. Data is bundled with this page — it renders
+  with no network.</p>
+</footer>
+<script src="board-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
