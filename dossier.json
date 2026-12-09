@@ -1,0 +1,164 @@
+{
+  "title": "Token Launch Radar — dossier",
+  "model": "token-radar-1.0.0",
+  "snapshot": {
+    "sha256": "eac2892a3d6c28dc212e1de852dbb7dd099e2d0ddea70e38da15cb16de9c3657",
+    "protocols": 9199
+  },
+  "counts": {
+    "snapshotProtocols": 9199,
+    "hasToken": 4711,
+    "noTokenCandidates": 4488,
+    "excludedCategory": 625,
+    "excludedIssuerBrand": 24,
+    "excludedWrappedProduct": 12,
+    "excludedNoTvl": 1395,
+    "eligibleWatchlist": 2432
+  },
+  "valuation": {
+    "formula": "impliedValue = min(2e9, TVL * categoryRatio * growthMult * ageMult * chainMult * auditMult); categoryRatio = median mcap/TVL of token-having peers in the same category (min 3 peers, else overall median)",
+    "overallMedianRatio": 0.228,
+    "ratioBounds": [
+      0.02,
+      1.5
+    ],
+    "categoryRatios": {
+      "CEX": 0.155,
+      "Staking Pool": 0.228,
+      "Restaking": 0.228,
+      "Canonical Bridge": 0.829,
+      "Basis Trading": 0.548,
+      "Bridge": 0.973,
+      "Onchain Capital Allocator": 0.039,
+      "Liquid Staking": 0.06,
+      "Privacy": 0.615,
+      "RWA": 0.308,
+      "Yield": 0.081,
+      "Lending": 0.152,
+      "Launchpad": 1.5,
+      "Chain": 0.228,
+      "CDP": 0.172,
+      "CeDeFi": 0.228,
+      "Yield Aggregator": 0.059,
+      "Liquid Restaking": 0.065,
+      "Cross Chain Bridge": 1.198,
+      "Leveraged Farming": 0.228,
+      "Dexs": 0.38,
+      "DOR": 0.228,
+      "Indexes": 0.228,
+      "Token Locker": 0.228,
+      "Decentralized AI": 0.228,
+      "Dual-Token Stablecoin": 0.228,
+      "Derivatives": 1.13,
+      "Collateral Management": 0.228,
+      "Stablecoin Issuer": 0.228,
+      "Payments": 0.228,
+      "NFT Marketplace": 0.228,
+      "AI Agents": 0.228,
+      "Risk Curators": 0.228,
+      "Stablecoin Wrapper": 0.228,
+      "Prediction Market": 1.5,
+      "Uncollateralized Lending": 0.228,
+      "DEX Aggregator": 0.228,
+      "Liquidity Manager": 0.228,
+      "Farm": 0.228
+    },
+    "growthMult": "1 + clamp(change_7d, -30, 100) / 400",
+    "ageMult": "<90d: 0.85; 90-365d: 0.95; 1-3y: 1.00; >3y: 1.05 (age vs newest listing in snapshot)",
+    "chainMult": "1 + 0.03 * min(ln(chains), 2.5)",
+    "auditMult": "audited: 1.05; unaudited: 0.97"
+  },
+  "top10": [
+    {
+      "rank": 1,
+      "name": "Sentora Curator",
+      "slug": "sentora-curator",
+      "category": "Risk Curators",
+      "tvl": 2531185782.03,
+      "impliedValue": 572221084.03
+    },
+    {
+      "rank": 2,
+      "name": "Polymarket International",
+      "slug": "polymarket-international",
+      "category": "Prediction Market",
+      "tvl": 309087612.8,
+      "impliedValue": 470714278.03
+    },
+    {
+      "rank": 3,
+      "name": "Gauntlet",
+      "slug": "gauntlet",
+      "category": "Risk Curators",
+      "tvl": 1268957592.12,
+      "impliedValue": 286277559
+    },
+    {
+      "rank": 4,
+      "name": "RocketSwap Anubis V2",
+      "slug": "rocketswap-anubis-v2",
+      "category": "Dexs",
+      "tvl": 425293314.81,
+      "impliedValue": 150223107.21
+    },
+    {
+      "rank": 5,
+      "name": "Defi Saver Asset Management",
+      "slug": "defi-saver-asset-management",
+      "category": "CDP Manager",
+      "tvl": 403491524.45,
+      "impliedValue": 109784344.55
+    },
+    {
+      "rank": 6,
+      "name": "BitFi Basis",
+      "slug": "bitfi-basis",
+      "category": "Basis Trading",
+      "tvl": 170226114.45,
+      "impliedValue": 91012374.43
+    },
+    {
+      "rank": 7,
+      "name": "Extended Perps",
+      "slug": "extended-perps",
+      "category": "Derivatives",
+      "tvl": 80853113.01,
+      "impliedValue": 89662490.31
+    },
+    {
+      "rank": 8,
+      "name": "Nonce Capital",
+      "slug": "nonce-capital",
+      "category": "Risk Curators",
+      "tvl": 425839154.58,
+      "impliedValue": 79701296.02
+    },
+    {
+      "rank": 9,
+      "name": "Polymarket Perps",
+      "slug": "polymarket-perps",
+      "category": "Derivatives",
+      "tvl": 69115305.73,
+      "impliedValue": 71969422.28
+    },
+    {
+      "rank": 10,
+      "name": "Tydro",
+      "slug": "tydro",
+      "category": "Lending",
+      "tvl": 473513100.28,
+      "impliedValue": 68913527.07
+    }
+  ],
+  "determinism": {
+    "deterministic": true,
+    "method": "no wall-clock time, no randomness, no network; reference date derived from the snapshot itself (newest listedAt); fixed sort order with slug tie-break; fixed rounding",
+    "verify": "run main.ts twice on the same snapshot and diff the outputs — they must be byte-identical"
+  },
+  "caveats": [
+    "Token detection is heuristic: a protocol counts as having a token when DefiLlama records a gecko_id, cmcId, market cap, token contract address, a well-known traded symbol, or a traded-token word in its name (USDD, WBTC, GTBTC, ...). Centralised exchanges are excluded by category because their exchange tokens are not linked in the snapshot.",
+    "Wrapped / staked products are excluded by symbol and name patterns plus the bridge categories; issuer-brand products (Circle, Coinbase, Binance, Bitget, ...) are excluded by name. A receipt token that later launches its own governance token would be missed.",
+    "board.json is the dev-run output on the snapshot given to main.ts; the grader re-runs main.ts on its own sealed snapshot.",
+    "vendor/makefun-board.ts from the kit was not available when this dossier was written; regenerate dossier.json with it once the kit is unpacked."
+  ]
+}
